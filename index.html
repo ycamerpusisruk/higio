@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Hi Gio </title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080f20;
+    color: #e7efff;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+}
+
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.flake {
+    position: absolute;
+    top: -20px;
+    color: #dce9ff;
+    animation: fall linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.1;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.decoration {
+    color: #b7c9ed;
+    letter-spacing: 5px;
+    font-size: 18px;
+    margin: 18px;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    font-weight: normal;
+    margin: 12px;
+    animation: fade 2s ease;
+}
+
+#message {
+    font-size: clamp(19px, 4vw, 29px);
+    min-height: 70px;
+    max-width: 850px;
+    line-height: 1.6;
+    animation: fade 1s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#startScreen {
+    cursor: pointer;
+}
+
+button {
+    margin-top: 30px;
+    padding: 13px 30px;
+    border: 1px solid #a9c4ed;
+    background: transparent;
+    color: #e7efff;
+    border-radius: 30px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #263957;
+}
+
+.small {
+    color: #9eafd0;
+    font-size: 13px;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+
+<div class="container">
+
+    <div id="startScreen">
+        <div class="decoration">⋆꙳•❅*‧ ‧*❆ ₊⋆</div>
+
+        <h1>Hi, Gio</h1>
+        <h1>I Miss U</h1>
+
+        <div class="decoration">⋆꙳•❅*‧ ‧*❆ ₊⋆</div>
+
+        <button onclick="startShow()">Open ♡</button>
+        <div class="small">a little Christmas surprise for you</div>
+    </div>
+
+    <div id="showScreen" class="hidden">
+        <div class="decoration">⋆꙳•❅*‧ ‧*❆ ₊⋆</div>
+        <div id="message"></div>
+        <div class="decoration">⋆꙳•❅*‧ ‧*❆ ₊⋆</div>
+    </div>
+
+</div>
+
+<script>
+const lyrics = [
+    ["So, what if I call", 4],
+    ["And you pick up the phone?", 5],
+    ["And I use this holiday to make my way to your ghost", 9],
+    ["Oh, what if you're lonely", 5],
+    ["And you know I am too", 4],
+    ["And i get the chance to stay", 3],
+    ["Merry Christmas, I miss you", 5]
+];
+
+// Snow animation
+const flakes = ["⋆", "꙳", "•", "❅", "‧", "❆", "₊"];
+
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "flake";
+
+    snow.textContent =
+        flakes[Math.floor(Math.random() * flakes.length)];
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+    document.getElementById("snow").appendChild(snow);
+
+    setTimeout(() => snow.remove(), 12000);
+}
+
+setInterval(createSnow, 130);
+
+// Show lyrics
+const sleep = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
+
+async function startShow() {
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("showScreen").classList.remove("hidden");
+
+    const message = document.getElementById("message");
+
+    // Initial snow
+    message.textContent = "";
+    await sleep(4000);
+
+    // Lyrics sequence
+    for (const [line, duration] of lyrics) {
+        message.style.animation = "none";
+        message.offsetHeight;
+        message.style.animation = "fade 1s ease";
+
+        message.textContent = line;
+
+        await sleep(duration * 1000);
+    }
+
+    // Closing
+    message.style.animation = "none";
+    message.offsetHeight;
+    message.style.animation = "fade 1s ease";
+
+    message.textContent = "thankyou and i loved u";
+
+    await sleep(3500);
+
+    // End
+    message.textContent = "";
+    document.querySelector("#showScreen .decoration")
+        .textContent = "⋆꙳•❅*‧ ‧*❆ ₊⋆";
+}
+</script>
+
+</body>
+</html>
