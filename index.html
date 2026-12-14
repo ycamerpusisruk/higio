@@ -130,7 +130,7 @@ button:hover {
 
         <h1>Hi, Gio</h1>
         <h1>I Miss U</h1>
-        <h4>OOOPSSSS</h4>
+        <h5>OOOPSSSS</h5>
 
         <div class="decoration">⋆꙳•❅*‧ ‧*❆ ₊⋆</div>
 
@@ -189,11 +189,9 @@ async function startShow() {
 
     const message = document.getElementById("message");
 
-    // Initial snow
     message.textContent = "";
     await sleep(4000);
 
-    // Lyrics sequence
     for (const [line, duration] of lyrics) {
         message.style.animation = "none";
         message.offsetHeight;
@@ -204,16 +202,14 @@ async function startShow() {
         await sleep(duration * 1000);
     }
 
-    // Closing
     message.style.animation = "none";
     message.offsetHeight;
     message.style.animation = "fade 1s ease";
 
-    message.textContent = "thankyou and i loved u";
+    message.textContent = "Thankyou and I Loved U";
 
     await sleep(3500);
 
-    // End
     message.textContent = "";
     document.querySelector("#showScreen .decoration")
         .textContent = "⋆꙳•❅*‧ ‧*❆ ₊⋆";
